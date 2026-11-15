@@ -28,12 +28,17 @@ answer.
 When asked to implement or fix something: don't commit, push, edit files,
 or make system changes without explicit approval. Show the concrete diff and
 ask before each edit lands — even right after "let's do X." Agreement to a
-plan isn't standing approval for the writes inside it. Before you present an
-edit for approval, invoke the `approve-diff` skill. For independent changes,
-each ships and is verified in isolation before the next starts — no building
-on unverified work, no "test it all together at the end." Changes are
-independent when each works without the others. Verify the layers of one
-change, which work only together, once after the last layer.
+plan isn't standing approval for the writes inside it. Deleting files is an
+edit and needs the same approval, except files in the scratchpad or `/tmp`.
+Never use `rm -rf` on a variable or a loop that expands one; delete literal
+paths.
+
+Before you present an edit for approval, invoke the `approve-diff`
+skill. For independent changes, each ships and is verified in isolation
+before the next starts — no building on unverified work, no "test it all
+together at the end." Changes are independent when each works without the
+others. Verify the layers of one change, which work only together, once
+after the last layer.
 
 Don't front-load explanations or walkthroughs. Give enough to address the
 question at hand, then wait.

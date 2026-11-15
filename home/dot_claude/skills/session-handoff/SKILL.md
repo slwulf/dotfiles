@@ -66,7 +66,9 @@ active hook line is first and starts `Active:`; the rest start `Paused:`.
 3. Verify the pointer's state and next-step claims against live state: branch
    and git status for a branch, files for a path, a ticket's status through
    whatever tracker access the session has. Anything the session can't check
-   (no tracker access, another machine) is reported as unverified.
+   (no tracker access, another machine) is reported as unverified. A dirty
+   tree, or code ahead of the pointer, is the user's work since the session
+   opened. Don't report it as a discrepancy.
 4. Report tersely: where the work stands and the next step. Raise a pin or
    unverified item only when it bears on the next step; the rest stay in the
    pointer file. A task marked `cleanup pending` is a pin.
@@ -95,7 +97,15 @@ Neither the handoff file nor the pointer file records live state: git state
 (branch, tree state, commits) or machine state (services, environment, and the
 like). It changes often, and you can check it when you need it. Record machine
 state only when it is a next step or an open pin, such as setting an
-environment variable a task in flight requires.
+environment variable a task in flight requires. Uncommitted changes are tree
+state too. Don't add a pin for a dirty working copy or for code left out of a
+commit.
+
+Neither file records an item that a `TODO` or `FIXME` comment in the code
+already records. The comment sits where the work is, and a copy drifts. Before
+adding a pin or open item, grep the files the session changed for `TODO|FIXME`
+and skip anything a comment covers. A decision that explains why a placeholder
+exists still belongs in the handoff. The pin to finish it does not.
 
 Step 1 is the approval. Once the user agrees what carries forward, write steps
 2–4 without a diff approval for each write, then report what changed. Deletes
