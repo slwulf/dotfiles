@@ -35,13 +35,17 @@ User reviews the draft and offers feedback. Iterate until the user says it's
 final. The user has final say; Claude does not write the plan file without
 explicit approval.
 
-## Step 4 — Write plan file and prep handoff
+## Step 4 — Write the plan file (optional) and prep handoff
 
-Write the plan to `~/.claude/plans/[identifier].md`, where `[identifier]` is
-the ticket ID (lowercased, hyphened) or a short slug if no ticket.
+The reviewed draft is the starting point whether or not it becomes a file.
+Write it to `~/.claude/plans/[identifier].md` when the task starts from a
+tracker ticket or the user wants a map beside the handoff; `[identifier]` is
+the ticket ID (lowercased, hyphened) or a short slug if no ticket. Otherwise
+skip the file and omit the handoff's `Plan:` line.
 
-After writing, offer to create the session-handoff files for this task:
+Then offer to create the session-handoff files for this task:
 the pointer file, the handoff file, and the MEMORY.md hook line. The handoff
-file should capture any decisions made during the drafting session — anything
-discussed and resolved before the plan was finalized belongs there, not left
-implicit.
+file seeds its Steps from the draft's `## Behavioral / design outcomes` and
+captures any decisions made during the drafting session — anything discussed
+and resolved before the draft was final belongs there, not left implicit.
+The pointer's phase is Not started, or Planning if decisions remain open.

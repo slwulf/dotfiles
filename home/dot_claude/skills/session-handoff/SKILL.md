@@ -16,7 +16,7 @@ auto-loaded — SKILL.md directs Claude to read them on demand via Read.
 - `templates/handoff.md` — handoff file format; read when creating or updating handoff files
 - `templates/plan.md` — plan file schema (required/optional sections); read by `routines/new-task.md` when drafting a plan
 - `routines/new-task.md` — new task workflow; read when New task fires or Start finds no pointer with new work
-- `routines/finishing.md` — finishing routine; read when a task is ready for PR, publish, or deploy
+- `routines/finishing.md` — finishing routine; read when a Ready to finish task needs no more work, or when the user says to run it
 
 ---
 
@@ -36,12 +36,12 @@ Three stores, each with a distinct role:
   task, as terse as possible: the task's high-level name, just enough to
   recognise it by reference. Format: `- [<identifier>](project_task_<identifier>.md) — <Active|Paused>: <task name>`
 - **Pointer file** (`project_task_<identifier>.md`) — restart context. Owns
-  state, next step, open pins, unverified claims, and path to the handoff
+  phase, next step, open pins, unverified claims, and path to the handoff
   file.
   Read at session start; retired when the task finishes.
   See `templates/pointer.md` for format, field descriptions, and example.
 - **Handoff file** (`~/.claude/handoffs/<identifier>-handoff.md`) — detail
-  record. Decisions + rationale, step results, findings, sources, plan link.
+  record. Steps still to do, decisions + rationale, findings, sources, plan link.
   Open it when work needs depth. Lives outside `~/.claude/plans/`, which
   Claude Code sweeps by age. Becomes a permanent record when the task closes;
   the Digest (see Finishing) is its entry point after the pointer retires.
@@ -56,37 +56,41 @@ active hook line is first and starts `Active:`; the rest start `Paused:`.
 ## Start
 
 1. Read the `Active:` hook line, then its pointer file. The pointer file is
-   sufficient to orient — it has state, next step, and open pins. No pointer:
+   sufficient to orient — it has phase, next step, and open pins. No pointer:
    if the user is describing new work, treat this as a new task (read
    `routines/new-task.md`). Otherwise ask what the work is. If the user names
    a different in-flight task, make it active
    (see Switching).
 2. Open the handoff file only when the work requires it — for detail on a
    specific decision, a prior finding, or a source.
-3. Verify the pointer's state and next-step claims against live state: branch
-   and git status for a branch, files for a path, a ticket's status through
-   whatever tracker access the session has. Anything the session can't check
-   (no tracker access, another machine) is reported as unverified. A dirty
-   tree, or code ahead of the pointer, is the user's work since the session
-   opened. Don't report it as a discrepancy.
-4. Report tersely: where the work stands and the next step. Raise a pin or
+3. Check the next step's local references against the repo: the branch it
+   names, the files it names. Don't query a tracker or any other remote
+   system unless the next step depends on it or the user asks. Report what
+   you checked and anything that needs raising. A dirty tree, or code ahead of
+   the pointer, is the user's work since the session opened. Don't report it
+   as a discrepancy.
+4. Report tersely: the phase and the next step. Raise a pin or
    unverified item only when it bears on the next step; the rest stay in the
-   pointer file. A task marked `cleanup pending` is a pin.
+   pointer file. If the phase is Ready to finish, ask whether the task needs
+   more work or should get the finishing routine.
 
 ## Wrap-up
 
 1. **Review, no writes.** Go through the session with the user: decisions,
    findings, deferred items. Agree on what carries forward. A summary handed
    over for approval does not count as the review.
-2. **Handoff file.** Add or update detail: step status and results, decisions
-   with rationale (what was chosen and why — 3–5 sentences, not code blocks or
-   file lists), findings, sources. Link the plan with `Plan: <path>`;
-   implementation patterns, file paths, code snippets, and detailed steps stay
-   in the plan. Replace sections rather than appending a session section beside
-   them; for sections that record completed work or past decisions, add a date
-   to the section header. Create the file if none exists.
-3. **Pointer file.** Overwrite with current state, next step, open pins,
-   unverified claims, and handoff path. No detail copied from the handoff
+2. **Handoff file.** Add or update the sections `templates/handoff.md` defines:
+   steps still to do (a finished step leaves the list), decisions with
+   rationale (what was chosen and why — 3–5 sentences, not code blocks or
+   file lists), findings, sources. Link the plan with `Plan: <path>` if there
+   is one. Implementation patterns, file paths, code snippets, and detailed
+   steps stay out of the handoff; the plan holds them when there is one.
+   Replace sections rather than appending a session section beside
+   them; for sections that record past decisions, add a date to the section
+   header. Create the file if none exists.
+3. **Pointer file.** Overwrite with the phase, next step, open pins,
+   unverified claims, and handoff path. Change the phase only along a
+   transition in `templates/pointer.md`. No detail copied from the handoff
    file.
 4. **Hook line.** Leave it unchanged unless the task's name or its
    Active/Paused status changed. It names the task and nothing else: no
@@ -100,6 +104,12 @@ state only when it is a next step or an open pin, such as setting an
 environment variable a task in flight requires. Uncommitted changes are tree
 state too. Don't add a pin for a dirty working copy or for code left out of a
 commit.
+
+Before writing a line to either file, ask whether git or the code already
+shows it. If so, leave it out. That covers commits (don't write "committed"),
+finished changes, and any state of the code, such as "X is wired" or "Y is
+converted". Record a result only when the code can't show it, such as a
+measurement or a probe outcome, and put it in Findings.
 
 Neither file records an item that a `TODO` or `FIXME` comment in the code
 already records. The comment sits where the work is, and a copy drifts. Before
@@ -117,18 +127,20 @@ hides it. Don't commit; the user commits.
 
 Being pulled to other work pauses the current task: run wrap-up steps 2–4 for
 it with `Paused:` in its hook line, then make the other task active (move its
-line first, `Active:`). A new task gets a new handoff file and pointer. One
-task is active at a time.
+line first, `Active:`). A new task gets a new handoff file and pointer. Its
+phase is Planning if decisions are open and Not started if the scope is
+settled. One task is active at a time.
 
 ## Finishing
 
-Read `routines/finishing.md` when a task is ready for PR, publish, or deploy.
+Read `routines/finishing.md` when a Ready to finish task needs no more work,
+or when the user says to run the finishing routine.
 
 ## Retiring a memory file
 
 A memory file is retired in two cases:
 
-**Task finished** — retire the pointer after Finishing step 4.
+**Task finished** — retire the pointer after Finishing step 3.
 
 **Content promoted** — the memory's content now belongs somewhere more
 appropriate. Where depends on the content's nature and audience:
