@@ -34,8 +34,19 @@ reason. A result the code already shows is not a decision. A choice a finding
 forced is not a decision either: record the finding.
 
 **Findings.** Something learned that holds whatever was chosen: measurements,
-probe outcomes, verification results, constraints, gotchas. If the code
-embodies the result as an absence (a thing not used, a workaround not needed),
-say so with the finding. Behavior that worked as expected is not a finding.
+probe outcomes, verification results, constraints, gotchas. A finding passes
+both tests:
+
+- It concerns something outside the user's design: a framework, a library, the
+  OS, external data or a measurement. A slip against the project's own
+  interfaces and conventions is a mistake, not a finding.
+- The symptom misleads. The code looks correct, or the failure points away from
+  the cause.
+
+These are never findings: a mistake fixed by a code change, the answer to a
+lookup the user requested, in-flight code, and anything the code already shows.
+If the code embodies the result as an absence (a thing not used, a workaround
+not needed), say so with the finding. Behavior that worked as expected is not a
+finding.
 
 **Sources.** Docs, tickets and links consulted.
