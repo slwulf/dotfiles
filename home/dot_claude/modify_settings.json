@@ -6,7 +6,7 @@ echo "$content" | jq '
   .theme = "dark-ansi" |
   .preferredNotifChannel = "notifications_disabled" |
   .permissions = {
-    "defaultMode": "default",
+    "defaultMode": "auto",
     "allow": [
       "Read",
       "Grep",
