@@ -24,3 +24,4 @@ function delete-branches () { git branch -D $(git branch | grep -E --color=never
 function vsc() { if command -v codium &>/dev/null; then codium -r .; else code -r .; fi; }
 function nm () { ./node_modules/.bin/${1} "${@:2}"; }
 function repos() { cd ~/Repos/$1; }
+compdef '_files -/ -W ~/Repos' repos
