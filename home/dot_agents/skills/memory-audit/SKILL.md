@@ -5,12 +5,12 @@ description: Report on the current project's memory — the MEMORY.md index, top
 
 # Memory audit
 
-Run the script with this project's memory directory (the path under
-`~/.claude/projects/` from your context), then relay its output in the
+Run the script with this project's memory directory (the output of
+`~/.agents/bin/agent-memory-dir`), then relay its output in the
 reply. Tool output is not shown to the user; printing it in the reply is
 the point of the skill.
 
-    ~/.claude/skills/memory-audit/list-memory.sh <memory-dir>
+    ~/.agents/skills/memory-audit/list-memory.sh <memory-dir>
 
 Reply in the script's order, as formatted markdown rather than a code
 block of raw output. Add no commentary beyond the report, and do not

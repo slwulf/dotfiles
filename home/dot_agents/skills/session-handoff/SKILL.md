@@ -10,7 +10,7 @@ description: >-
 # Session handoff
 
 This skill uses sub-files for templates and routines. They are not
-auto-loaded — SKILL.md directs Claude to read them on demand via Read.
+auto-loaded — SKILL.md directs the agent to read them on demand.
 
 - `templates/pointer.md` — pointer file format and example; read when creating or updating pointer files
 - `templates/handoff.md` — handoff file format; read when creating or updating handoff files
@@ -40,11 +40,11 @@ Three stores, each with a distinct role:
   file.
   Read at session start; retired when the task finishes.
   See `templates/pointer.md` for format, field descriptions, and example.
-- **Handoff file** (`~/.claude/handoffs/<identifier>-handoff.md`) — detail
+- **Handoff file** (`~/.agents/handoffs/<identifier>-handoff.md`) — detail
   record. Steps still to do, decisions + rationale, findings, sources, plan link.
-  Open it when work needs depth. Lives outside `~/.claude/plans/`, which
-  Claude Code sweeps by age. Becomes a permanent record when the task closes;
-  the Digest (see Finishing) is its entry point after the pointer retires.
+  Open it when work needs depth. Becomes a permanent record when the task
+  closes; the Digest (see Finishing) is its entry point after the pointer
+  retires.
   See `templates/handoff.md` for format.
 
 `<identifier>` is the task's ticket, short title, or branch, slugged
@@ -119,9 +119,7 @@ exists still belongs in the handoff. The pin to finish it does not.
 
 Step 1 is the approval. Once the user agrees what carries forward, write steps
 2–4 without a diff approval for each write, then report what changed. Deletes
-and moves still need approval: list each path and run them only after it. Ask
-in plain text, not with `AskUserQuestion` straight after the list: the prompt UI
-hides it. Don't commit; the user commits.
+and moves still need approval: list each path and run them only after it. Don't commit; the user commits.
 
 ### Switching
 

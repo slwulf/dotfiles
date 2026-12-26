@@ -9,11 +9,11 @@ description: >-
 
 # Stage commits
 
-**Never commit.** Claude only stages. The user runs every `git commit`,
+**Never commit.** The agent only stages. The user runs every `git commit`,
 including amends. Do not commit, amend, or push.
 
-Claude proposes a commit log, the user settles it, and Claude stages one
-group at a time. The user commits each group before Claude stages the next.
+The agent proposes a commit log, the user settles it, and the agent stages one
+group at a time. The user commits each group before the agent stages the next.
 
 ## Survey
 
@@ -81,11 +81,12 @@ contributes to the group. Then stop and wait for the user to commit.
 
 ## Advance
 
-After staging the first group, start a `Monitor` on `HEAD` without offering
-it. Poll `git rev-parse HEAD`, and print `git log --oneline -1` when it
-changes. Run the loop from the repo root. Use the longest timeout, and
-re-arm on expiry while groups remain. If `Monitor` or `TaskStop` is a
-deferred tool, load it with `ToolSearch` first.
+After staging the first group, start a background command that watches `HEAD`,
+without offering it. It polls `git rev-parse HEAD`, prints
+`git log --oneline -1` when it changes, and exits. Run it from the repo root
+with the longest timeout. Start it again after each commit, and after a
+timeout, while groups remain. Start it before you report a group's digest, so
+no commit lands unwatched.
 
 On each new commit:
 
@@ -98,12 +99,12 @@ On each new commit:
 4. Stage the next remaining group and report its digest, as in "Stage one
    commit".
 
-The settled plan is the approval to stage. A watcher event only tells Claude
-that `HEAD` moved.
+The settled plan is the approval to stage. The watcher's exit only tells the
+agent that `HEAD` moved.
 
 ## Finish
 
-When no group remains, stop the watcher with `TaskStop`.
+When no group remains, don't start the watcher again. Stop it if it is still running.
 
 Report what is left unstaged: the files and hunks that were excluded from the
 plan. Do not stage, commit or discard them.

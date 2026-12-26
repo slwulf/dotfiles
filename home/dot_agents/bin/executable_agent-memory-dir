@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Prints the project's agent memory dir: ~/.agents/memory/<slug>.
+# <slug> is the basename of the parent of the git common dir, minus a leading
+# dot, so worktrees share one slug. Outside a repo, the cwd basename.
+set -euo pipefail
+
+if common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
+  slug=$(basename "$(dirname "$common")")
+else
+  slug=$(basename "$PWD")
+fi
+echo "$HOME/.agents/memory/${slug#.}"

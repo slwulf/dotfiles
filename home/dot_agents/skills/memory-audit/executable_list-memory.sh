@@ -4,7 +4,7 @@
 # check-memory.sh result. Read-only.
 # Usage: list-memory.sh [memory-dir]   (default: this directory's project memory)
 set -u
-dir=${1:-$HOME/.claude/projects/${PWD//[\/.]/-}/memory}
+dir=${1:-$("$HOME/.agents/bin/agent-memory-dir")}
 index=$dir/MEMORY.md
 [ -f "$index" ] || { echo "no index: $index"; exit 1; }
 
@@ -90,12 +90,12 @@ for want in user feedback project reference other; do
 done
 
 echo
-echo "# Handoffs (~/.claude/handoffs; * = mentioned in this project's memory)"
-list_dir "$HOME/.claude/handoffs"
+echo "# Handoffs (~/.agents/handoffs; * = mentioned in this project's memory)"
+list_dir "$HOME/.agents/handoffs"
 
 echo
-echo "# Plans (~/.claude/plans; * = mentioned in this project's memory)"
-list_dir "$HOME/.claude/plans"
+echo "# Plans (~/.agents/plans; * = mentioned in this project's memory)"
+list_dir "$HOME/.agents/plans"
 
 echo
 echo "# Check"

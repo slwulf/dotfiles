@@ -1,6 +1,6 @@
 ---
 name: approve-diff
-description: Use before presenting any edit for the user's approval — code, tests, config, or a small markdown edit (a few sentences within one or two paragraphs of one file) — whenever the user asks you to implement, fix, or change something. Sets how to split the change into diffs and what each diff shows. For drafting or revising prose across sections, use doc-review instead. Handoff, pointer, and memory files need no diff approval; session-handoff covers the handoff and pointer writes.
+description: Use before presenting any edit for the user's approval — code, tests, config, or a small markdown edit (a few sentences within one or two paragraphs of one file) — whenever the user asks you to implement, fix, or change something. Sets how to split the change into diffs and what each diff shows. For drafting or revising prose across sections, use doc-review instead. Files under `~/.agents/memory/` and `~/.agents/handoffs/` need no diff approval; session-handoff covers the handoff and pointer writes.
 ---
 
 # Approve diff
@@ -10,9 +10,10 @@ approves each diff before it lands, so the diff is the unit of review. Size and
 order each diff so the user can evaluate it without digging for context.
 
 Two kinds of edit don't follow this skill. Drafting or revising prose across
-sections follows `doc-review`. Handoff, pointer, and memory files need no diff
-approval, and `session-handoff` covers the handoff and pointer writes. Every
-other edit follows this skill.
+sections follows `doc-review`. Files under `~/.agents/memory/` (pointer files
+and other memory files) and `~/.agents/handoffs/` need no diff approval, and
+`session-handoff` covers the handoff and pointer writes. Every other edit
+follows this skill.
 
 ## Code and tests
 
@@ -31,12 +32,12 @@ the tests to cover.
 
 ## Small markdown edits
 
-This section covers any markdown file that isn't a handoff, pointer, or memory
-file. A small edit changes a few sentences within one or two paragraphs of one
+This section covers any markdown file outside `~/.agents/memory/` and
+`~/.agents/handoffs/`. A small edit changes a few sentences within one or two paragraphs of one
 file. Show it as one diff, with the filename, the line numbers, and the
 surrounding text.
 
-For wording, follow `doc-review` and the sentence rules in `CLAUDE.md`. Name
+For wording, follow `doc-review` and the sentence rules in `AGENTS.md`. Name
 anything in the diff the user didn't agree to, such as changed wording or a
 neighboring line you touched.
 

@@ -2,7 +2,7 @@
 
 **Handoff file template:**
 
-    Plan: ~/.claude/plans/<plan-file>.md
+    Plan: ~/.agents/plans/<plan-file>.md
     Started: <YYYY-MM-DD>
 
     ## Steps

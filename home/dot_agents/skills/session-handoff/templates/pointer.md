@@ -15,7 +15,7 @@
     - <open pin>
     Unverified:
     - <claim not yet checked, against live state or by running it>
-    Handoff: ~/.claude/handoffs/<identifier>-handoff.md
+    Handoff: ~/.agents/handoffs/<identifier>-handoff.md
 
 `name`, `description`, and body are filled per task; `type: project` is fixed —
 it's how the memory system categorizes pointer files. Omit `Unverified:` if
@@ -62,4 +62,4 @@ non-obvious.
     - Open: defer integration tests until staging env ready, or mock now?
     Unverified:
     - Staging env said to be ready "next week" — not checked this session
-    Handoff: ~/.claude/handoffs/auth-middleware-rewrite-handoff.md
+    Handoff: ~/.agents/handoffs/auth-middleware-rewrite-handoff.md

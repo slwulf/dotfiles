@@ -22,5 +22,7 @@ else picking up the work).
    pointer. A step or pin is dropped only after its closure is checked against
    live state or confirmed by the user.
 3. Retire the task's pointer file (see `Retiring a memory file` in SKILL.md).
-   The handoff file stays in `~/.claude/handoffs/`, Digest on top.
-4. If no other task is active, say so; if others are paused, ask which to resume.
+   The handoff file stays in `~/.agents/handoffs/`, Digest on top.
+4. If the handoff links a plan, list it and ask before deleting it. The
+   Digest carries what the plan held. Skip this step when there is no plan.
+5. If no other task is active, say so; if others are paused, ask which to resume.

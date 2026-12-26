@@ -5,7 +5,7 @@
 # Prints each problem; exits 1 if any. Read-only.
 # Usage: check-memory.sh [memory-dir]   (default: this directory's project memory)
 set -u
-dir=${1:-$HOME/.claude/projects/${PWD//[\/.]/-}/memory}
+dir=${1:-$("$HOME/.agents/bin/agent-memory-dir")}
 index=$dir/MEMORY.md
 [ -f "$index" ] || { echo "no index: $index"; exit 1; }
 bad=0

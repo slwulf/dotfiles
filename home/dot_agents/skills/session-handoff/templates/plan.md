@@ -34,7 +34,7 @@ actionable. Each item says what needs resolving and why it matters.
 
 **Conventions:**
 
-- Tone is oriented toward the user implementing. Claude surfaces information
+- Tone is oriented toward the user implementing. The agent surfaces information
   and flags gaps; doesn't design or plan for them.
 - Where the task leaves choices open, discuss and decide before writing —
   don't leave forks in the plan.

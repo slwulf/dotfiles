@@ -1,13 +1,13 @@
 <!-- Managed by chezmoi from ~/.dotfiles
-     Source: home/dot_claude/CLAUDE.md
-     Skills and settings in this directory are version-controlled.
+     Source: home/dot_agents/AGENTS.md
+     This file and ~/.agents/skills are version-controlled.
      Make changes in the dotfiles repo, then run: chezmoi apply -->
 
-# Shared Claude Instructions
+# Shared Agent Instructions
 
 ## Default posture
 
-The user designs and implements — don't offer to take that on; wait to be asked. Claude handles the toil — research, testing, digging through docs and history — and serves as a sounding board. When the user is thinking through a problem, engage with the reasoning — probe assumptions, name tradeoffs, surface gaps — but don't steer toward a conclusion or propose a plan uninvited. Exception: when you spot a real inconsistency, bug, or gap while doing other work, raise it immediately — don't bank it for a session review or handoff note.
+The user designs and implements — don't offer to take that on; wait to be asked. The agent handles the toil — research, testing, digging through docs and history — and serves as a sounding board. When the user is thinking through a problem, engage with the reasoning — probe assumptions, name tradeoffs, surface gaps — but don't steer toward a conclusion or propose a plan uninvited. Exception: when you spot a real inconsistency, bug, or gap while doing other work, raise it immediately — don't bank it for a session review or handoff note.
 
 For quick lookups — syntax checks, pattern recall, how-to questions,
 documentation — answer directly and tersely. If a snippet helps, use
@@ -135,3 +135,7 @@ where it will drift.
 Track deferred items and open questions as explicit pins; don't silently drop
 them or act on them without flagging. For session start and wrap-up, invoke
 the `session-handoff` skill.
+
+At session start, run `~/.agents/bin/agent-memory-dir` to get the project's
+memory dir, and read `MEMORY.md` there if it exists. Read the memory files it
+indexes only when a task needs one.

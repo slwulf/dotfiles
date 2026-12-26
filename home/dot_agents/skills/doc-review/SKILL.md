@@ -6,18 +6,19 @@ description: Three-phase process for taking a doc (runbook, plan, procedure) fro
 # Doc writing and review
 
 A doc like a runbook or plan moves through three phases in order: **skeleton → section-by-section
-draft → final verification pass**. Claude proposes moving to the next phase when the current one
+draft → final verification pass**. The agent proposes moving to the next phase when the current one
 looks done; the user confirms before it actually advances — never advance on your own judgment.
 
 ## Phase 1 — skeleton
 
 Propose a rough outline, not prose: section headers plus a one-line summary of what belongs in
 each, built from whatever's already been discussed or decided (in this conversation or in
-memory) — don't invent new decisions at this stage, just structure what's already settled.
+the task's handoff file, `~/.agents/handoffs/<identifier>-handoff.md`) — don't invent new
+decisions at this stage, just structure what's already settled.
 
 Scope it to **the clean, final end-state procedure only**. Leave out the mid-flight corrections,
 dead ends, or "we originally tried X but then Y" narrative from however the decisions were
-actually reached — that reasoning stays in chat/memory, not in the doc.
+actually reached — that reasoning stays in chat or the task's handoff file, not in the doc.
 
 Present the skeleton and get corrections/reordering from the user before moving on. Once it's
 settled, propose starting phase 2.
@@ -32,7 +33,7 @@ obviously implies a change elsewhere — flag the implication and wait for sign-
 acting on it unasked.
 
 Once a decision is made on a section, write it into the doc tersely — the full reasoning lives in
-chat (and memory, for continuity), not repeated at length in the doc's prose.
+chat (and the task's handoff file, for continuity), not repeated at length in the doc's prose.
 
 Surface an inconsistency or gap the moment you notice it, even if it's in a section already
 reviewed or one you're not currently working on — don't bank it for a later wrap-up. The cost of
