@@ -1,5 +1,6 @@
 export DOTFILES="$HOME/.dotfiles"
-export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$PATH"
+typeset -U path
+path=("$HOME/.opencode/bin" "$HOME/.local/bin" $path)
 
 if command -v brew &>/dev/null; then
   eval "$(brew shellenv)"
