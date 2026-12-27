@@ -1,6 +1,6 @@
 ---
 name: memory-audit
-description: Report on the current project's memory — the MEMORY.md index, topic files by type, all handoffs and plans, and a consistency check. Use when the user asks to review, show, or list memory ("memory audit", "memory report", "memory review", "show me the memory index").
+description: Report on the current project's memory — the MEMORY.md index, topic files by type, this project's handoffs and all plans, and a consistency check. Use when the user asks to review, show, or list memory ("memory audit", "memory report", "memory review", "show me the memory index").
 ---
 
 # Memory audit
@@ -22,8 +22,8 @@ alter the index text:
    per type with its count and total; each file a bullet with the
    filename in bold, its size, and its full description.
 3. **Handoffs and plans.** One heading each with count and total size,
-   then a table: mentioned, file, modified, size. They are global, not
-   per-project. The script's `*` becomes ✓ and a bold filename: this
+   then a table: mentioned, file, modified, size. Handoffs are this
+   project's; plans are global. The script's `*` becomes ✓ and a bold filename: this
    project's memory mentions the file by filename. A `[[link]]` to a file
    does not count.
 4. **Check.** A heading with ✅ clean, or the findings from

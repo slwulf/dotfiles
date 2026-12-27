@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Report on a project's memory: the index verbatim, topic files by type, all
-# handoffs and plans (* = mentioned in this project's memory), and the
+# plans, this project's handoffs (* = mentioned in this project's memory), and the
 # check-memory.sh result. Read-only.
 # Usage: list-memory.sh [memory-dir]   (default: this directory's project memory)
 set -u
@@ -90,8 +90,9 @@ for want in user feedback project reference other; do
 done
 
 echo
-echo "# Handoffs (~/.agents/handoffs; * = mentioned in this project's memory)"
-list_dir "$HOME/.agents/handoffs"
+handoffs=$HOME/.agents/handoffs/${dir##*/}
+echo "# Handoffs ($handoffs; * = mentioned in this project's memory)"
+list_dir "$handoffs"
 
 echo
 echo "# Plans (~/.agents/plans; * = mentioned in this project's memory)"

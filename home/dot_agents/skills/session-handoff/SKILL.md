@@ -40,12 +40,13 @@ Three stores, each with a distinct role:
   file.
   Read at session start; retired when the task finishes.
   See `templates/pointer.md` for format, field descriptions, and example.
-- **Handoff file** (`~/.agents/handoffs/<identifier>-handoff.md`) — detail
+- **Handoff file** (`~/.agents/handoffs/<project-slug>/<identifier>-handoff.md`) — detail
   record. Steps still to do, decisions + rationale, findings, sources, plan link.
   Open it when work needs depth. Becomes a permanent record when the task
   closes; the Digest (see Finishing) is its entry point after the pointer
   retires.
   See `templates/handoff.md` for format.
+  `<project-slug>` is the basename of the dir `~/.agents/bin/agent-memory-dir` prints.
 
 `<identifier>` is the task's ticket, short title, or branch, slugged
 (`feat/x` → `feat-x`). Several tasks can be in flight; one is active. The

@@ -13,7 +13,7 @@ looks done; the user confirms before it actually advances — never advance on y
 
 Propose a rough outline, not prose: section headers plus a one-line summary of what belongs in
 each, built from whatever's already been discussed or decided (in this conversation or in
-the task's handoff file, `~/.agents/handoffs/<identifier>-handoff.md`) — don't invent new
+the task's handoff file, `~/.agents/handoffs/<project-slug>/<identifier>-handoff.md`) — don't invent new
 decisions at this stage, just structure what's already settled.
 
 Scope it to **the clean, final end-state procedure only**. Leave out the mid-flight corrections,

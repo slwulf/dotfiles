@@ -14,13 +14,13 @@ This is my coding agent configuration, committed to git to be shared across my v
 
 ### Memory
 
-Claude Code's built-in memory is a `MEMORY.md` index, loaded into every session, plus topic files that Claude reads on demand. `session-handoff` builds on that to keep in-session context small while task state survives a cleared context. Each task is split across three stores:
+Each project's memory lives in `~/.agents/memory/<project-slug>/`, which [`bin/agent-memory-dir`](bin/) prints. It holds a `MEMORY.md` index, loaded into every session, plus topic files that the agent reads on demand. The `agent-memory` OpenCode plugin injects the index, and `AGENTS.md` tells the agent to read it at session start. `session-handoff` builds on that to keep in-session context small while task state survives a cleared context. Each task is split across three stores:
 
 1. **Hook line** in `MEMORY.md`: one line per task, always loaded, just enough to recognize it.
-2. **Pointer file**: State, next step and open pins (deferred items and open questions). Read at session start to resume.
-3. **Handoff file** (`~/.agents/handoffs/`): Decisions, findings and sources. Opened only when the work needs depth.
+2. **Pointer file** (in the memory dir): State, next step and open pins (deferred items and open questions). Read at session start to resume.
+3. **Handoff file** (`~/.agents/handoffs/<project-slug>/`): Decisions, findings and sources. Opened only when the work needs depth.
 
-After a clear, a new session sees only the `MEMORY.md` index and reads one pointer file to pick up where the last one stopped. Memory is local to each machine and not committed here.
+After a clear, a new session sees only the `MEMORY.md` index and reads one pointer file to pick up where the last one stopped. Memory and handoffs are local to each machine and not committed here.
 
 ## Skills
 
