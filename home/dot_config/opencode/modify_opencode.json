@@ -1,0 +1,10 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Shared settings come from .chezmoitemplates/opencode.json. `mcp` and `agents` are machine-local: carried over from the deployed file, never stored in the repo. */ -}}
+{{- $local := .chezmoi.stdin | default "{}" | fromJson -}}
+{{- $config := includeTemplate "opencode.json" . | fromJson -}}
+{{- range $key := list "mcp" "agents" -}}
+{{-   if hasKey $local $key -}}
+{{-     $config = setValueAtPath $key (index $local $key) $config -}}
+{{-   end -}}
+{{- end -}}
+{{ $config | toPrettyJson }}
